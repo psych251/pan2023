@@ -35,7 +35,7 @@ async function surveyContinue(page) {
 
 // Plays one cycle. Recall answers: every second pair right, one pair with a typo (which the
 // lenient scoring accepts), the rest left blank.
-async function runCycle(page, cycle, { declinePrediction = false, failScoreCheck = false } = {}) {
+async function runCycle(page, cycle, { declinePrediction = false, failScoreCheck = false, timeoutRecall = false } = {}) {
   // Learning instructions (two pages); the study phase then runs by itself.
   await clickNext(page);
   await clickNext(page);
@@ -77,13 +77,15 @@ async function runCycle(page, cycle, { declinePrediction = false, failScoreCheck
     let answer = "";
     if (i === 1) answer = answers[cue].slice(0, -1);       // one typo: last letter missing
     else if (i % 2 === 0) answer = answers[cue].toUpperCase() + " ";
+    const testTimeout = timeoutRecall && i === 0;
+    if (testTimeout && cycle === 2) answer = "";
     await page.locator("#jspsych-survey-text-form input[type=text]").fill(answer);
-    const testTimeout = declinePrediction && i === 0;
     if (!testTimeout) await page.keyboard.press("Enter");
     await page.locator(`.pair[data-cue="${cue}"]`).waitFor({ state: "detached", timeout: 15000 });
     if (testTimeout) {
       const saved = await page.evaluate(() => window.__saver.allTrials.at(-1));
-      expect(saved).toMatchObject({ cycle, cue, answer, correct: true, timed_out: true });
+      expect(saved).toMatchObject({ cycle, cue, answer, correct: answer.length > 0, timed_out: true });
+      expect(saved.rt).toBeGreaterThanOrEqual(11900);
     }
   }
 
@@ -140,10 +142,10 @@ async function runThroughExperiment(page, { finish = true, declinePrediction = f
   await page.locator('[data-name="native_english"]').getByText("Yes", { exact: true }).first().click();
   await surveyContinue(page);
 
-  await runCycle(page, 1, { declinePrediction, failScoreCheck });
+  await runCycle(page, 1, { declinePrediction, failScoreCheck, timeoutRecall: declinePrediction });
   await page.getByRole("heading", { name: "Round 2" }).waitFor();
   await clickNext(page);
-  await runCycle(page, 2);
+  await runCycle(page, 2, { timeoutRecall: declinePrediction });
 
   // Exit questions: one rating and the preference; the rest skipped (none are required).
   await page.locator('[data-name="read_effectiveness"]').getByText("6", { exact: true }).first().click();
@@ -309,6 +311,7 @@ test.describe("experiment", () => {
       trials: window.__saver.allTrials,
     }));
     expect(id).toBe(PILOT_ID);
+    expect([...new Set(trials.map((t) => t.experiment_id))]).toEqual([PILOT_ID]);
     expect(trials.filter((t) => t.task === "attention_check").map((t) => t.passed)).toEqual([false]);
     expect(trials.filter((t) => t.task === "prediction_comparison" && t.prediction === null)
       .map((t) => [t.attempt, t.passed])).toEqual([[1, null]]);

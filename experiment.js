@@ -44,8 +44,8 @@ const EXPERIMENT = {
 
   save_full_data_at_end: true,
 
-  // Set the new Phase 2 Prolific completion code after staff approval.
-  prolific_completion_code: "",
+  // Completion code from the Phase 2 Prolific study.
+  prolific_completion_code: "CPW2H0KQ",
 
   contact_email: "stanfordpsych251@gmail.com",
 
@@ -183,7 +183,7 @@ function scoreLenient(response, target) {
   jsPsych.data.addProperties({
     participant_id: saver.docId,
     prolific_pid: saver.params.PROLIFIC_PID || null,
-    experiment_id: EXPERIMENT.id,
+    experiment_id: saver.opts.experiment_id,
     list_order: listOrder.join(""),
   });
   saver.updateParticipant({ design: "within-subjects", list_order: listOrder.join(""), speed: SPEED });
