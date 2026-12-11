@@ -1,0 +1,91 @@
+{
+  "experiment": "pan2023-phase2",
+  "sample": {
+    "saved_sessions": 73,
+    "completed": 52,
+    "failed_score_check": 1,
+    "missing_predictions": 3,
+    "analysed": 48
+  },
+  "first_comparisons": {
+    "scorable": 99,
+    "incorrect": 13
+  },
+  "prediction_interaction": {
+    "contrast": "(pretest - read) in cycle 2 minus (pretest - read) in cycle 1",
+    "units": "pairs out of 16",
+    "mean": 0.10416667,
+    "sd": 2.33602302,
+    "ci_95": [
+      -0.57414371,
+      0.78247704
+    ],
+    "F": 0.0954431,
+    "df": [
+      1,
+      47
+    ],
+    "p": 0.75873354,
+    "partial_eta_squared": 0.00202659
+  },
+  "predictions_out_of_16": [
+    {
+      "cycle": 1,
+      "condition": "pretest",
+      "mean": 6.97916667,
+      "sd": 3.8784159,
+      "n": 48
+    },
+    {
+      "cycle": 1,
+      "condition": "read",
+      "mean": 6.85416667,
+      "sd": 3.91934419,
+      "n": 48
+    },
+    {
+      "cycle": 2,
+      "condition": "pretest",
+      "mean": 6.70833333,
+      "sd": 3.52473529,
+      "n": 48
+    },
+    {
+      "cycle": 2,
+      "condition": "read",
+      "mean": 6.47916667,
+      "sd": 3.29402802,
+      "n": 48
+    }
+  ],
+  "recall_proportion": [
+    {
+      "cycle": 1,
+      "condition": "pretest",
+      "mean": 0.63298802,
+      "sd": 0.19610542,
+      "n": 48
+    },
+    {
+      "cycle": 1,
+      "condition": "read",
+      "mean": 0.46354167,
+      "sd": 0.22803557,
+      "n": 48
+    },
+    {
+      "cycle": 2,
+      "condition": "pretest",
+      "mean": 0.63190724,
+      "sd": 0.25327223,
+      "n": 48
+    },
+    {
+      "cycle": 2,
+      "condition": "read",
+      "mean": 0.43489583,
+      "sd": 0.23631364,
+      "n": 48
+    }
+  ]
+}
